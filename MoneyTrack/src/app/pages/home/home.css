@@ -1,0 +1,434 @@
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Savate:ital,wght@0,200..900;1,200..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+
+main{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+header{
+    border-bottom: inset thin white;
+}
+
+.card{
+    background-color: #1e1e1e;
+    border: inset thin #4D96FF;
+    border-radius: 16px;
+    padding: 24px;
+    box-shadow: 0 8px 24px rgba(0,0,0, 0,7);
+    width: 100%;
+    max-width: 700px;
+    height: auto;
+}
+
+.card header{
+    display: flex;
+    justify-content: space-evenly;
+    gap: 50%;
+}
+
+.card h1{
+    color: white;
+    font-weight: 100;
+    font-size: 70px;
+    font-family: "Bebas Neue", sans-serif;
+    font-weight: 700;
+}
+
+.card svg{
+    cursor: pointer;
+}
+
+.card svg:hover{   
+    transform: scale(1.03);
+}
+
+.VisaoGeral{
+    color: #60dfc3;
+    border: inset thin #4D96FF;
+    text-align: center;
+    font-family: 'Poppins', sans-serif;
+    font-size: 30px;
+    font-weight: 700;
+    margin-top: 50px;
+    padding: 16px;
+    background-color: #015e49;
+    width: 100%;
+    max-width: 660px;
+    height: auto;
+    border-radius: 10px;
+        box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+.Alinhamento{
+    display: flex;
+    justify-content: center;
+    flex-wrap: nowrap;
+}
+
+.Alinhamento strong{
+    color: rgb(0, 238, 255);
+    font-weight: 500;
+    font-size: 30px;
+}
+
+.VisaoGeral h2{
+    color: white;
+    font-size: 20px;
+    font-weight: 400;
+    font-family: 'Poppins', sans-serif;
+}
+
+.container__links{
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    border-radius: 10px;
+    background-color: #015e49;
+    border: inset thin #4D96FF;
+    padding: 15px;
+    margin-top: 12px;
+    width: 100%;
+    cursor: pointer;
+    box-shadow: 0 8px 10px rgba(0, 0, 0, 0.5);
+    animation: MovaSe 0.6s ease;
+    transition: all 0.3s ease;
+}
+.container__links p{
+    color: white;
+    text-align: center;
+    font-size: 22px;
+    font-weight: 100;
+    font-family: "Bebas Neue", sans-serif;
+}
+
+.container__links:hover{
+    background: linear-gradient(90deg, #119276, #52BFA8);
+    transform: scale(1.03);
+}
+
+.container__visao{
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    padding: 16px;
+    margin-top: 30px;
+    background-color: black;
+    border: inset thin #4D96FF;
+    border-radius: 16px;
+}
+
+.alinhamentoII{
+    padding: 0px 0px 0px 10px;
+    display: flex;
+    justify-content: left;
+    flex-wrap: nowrap;
+}
+
+.container__visao h3{
+    color: white;
+    font-size: 40px;
+    font-weight: 500;
+    font-family: "Bebas Neue", sans-serif;    
+}
+
+.container__grafico{
+    width: 100%;
+    max-width: 400px;
+    margin: 0 auto;
+}
+
+.container__grafico canvas{
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+}
+
+.container_transacoes_conteudo{
+    padding: 20px;
+    margin-top: 20px;
+    background-color: black;
+    border: inset thin #4D96FF;
+    border-radius: 16px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+.container_transacoes_conteudo h4{
+    color: white;
+    font-size: 40px;
+    font-weight: 500;
+    font-family: "Bebas Neue", sans-serif;  
+}
+
+.transacao {
+    display: flex;
+    font-family: 'Poppins', sans-serif;
+    font-size: 20px;
+    justify-content: space-evenly;
+    padding: 10px;
+    margin: 5px 0;
+    width: 100%;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+.transacao p {
+    margin: 0;
+}
+
+.transacao .descricao{
+    flex: 1;
+    text-align: left;
+}
+
+.transacao .valor-receita,
+.transacao .valor-despesa{
+    width: 100%;
+    text-align: center;
+}
+
+.descricao{
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: bold;
+    color: wheat;
+}
+
+.descricao img{
+    width: 20px;
+    height: 20px;
+}
+
+.categoria{
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: #91031b;
+}
+
+.transacao.receita {
+    border-bottom: inset thin white;
+    width: 100%;
+}
+
+.transacao.despesa {
+    border-bottom: inset thin white;
+    width: 100%;
+}
+
+.valor-receita {
+    color: #119276;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.valor-despesa {
+    color: #E74C3C;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.botao__apagar{
+    background-color: #ED4C67;
+    color: white;
+    cursor: pointer;
+    border: none;
+    border-radius: 5ps;
+    padding: 5px 10px;
+    transition: 0.2s;
+}
+
+.botao__apagar:hover{
+    background-color: #c0392b;
+}
+
+.Sair{
+    margin-top: 40px;
+    width: 100%;
+    padding: 12px;
+    background: linear-gradient(90deg, #f53b3b, #ff0000);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-family: "Bebas Neue", sans-serif;
+    font-size: 20px;
+    transition: transform 0.2s;
+}
+
+.Sair:hover{
+    transform: scale(1.03);   
+}
+
+
+.modal {
+    display: flex;
+    position: fixed;
+    z-index: 1000;
+    padding-top: 80px;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.7);
+}
+
+.modal-content {
+    background-color: #fff;
+    margin: auto;
+    padding: 30px;
+    border-radius: 10px;
+    width: 90%;
+    max-width: 400px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+    animation: MovaSe 0.4s ease;
+}
+
+.close {
+    color: #aaa;
+    float: right;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.close:hover {
+    color: red;
+}
+
+.modal-content h2 {
+    font-family: "Bebas Neue", sans-serif;
+    text-align: center;
+    color: grey;
+}
+
+.modal-content label {
+    display: block;
+    margin-top: 10px;
+    color: #333;
+    font-weight: 500;
+}
+
+.modal-content input,
+.modal-content select {
+    width: 100%;
+    padding: 10px;
+    margin-top: 5px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    box-sizing: border-box;
+}
+
+.adicionar {
+    margin-top: 15px;
+    width: 100%;
+    padding: 12px;
+    background: linear-gradient(90deg, #119276, #52BFA8);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-family: "Bebas Neue", sans-serif;
+    font-size: 20px;
+    transition: transform 0.2s;
+}
+
+.adicionar:hover {
+    transform: scale(1.03);
+}
+
+.alinhamentoIII{
+    display: flex;
+    justify-content: left;
+    flex-wrap: nowrap;
+}
+
+.alinhamentoIV{
+    display: flex;
+    justify-content: space-evenly;
+    gap: 30px;
+    flex-wrap: nowrap;
+}
+
+.container__links__des{
+    border-radius: 10px;
+    background-color: #ED4C67;
+    border: inset thin #4D96FF;
+    padding: 15px;
+    margin-top: 12px;
+    cursor: pointer;
+    width: 100%;
+    box-shadow: 0 8px 10px rgba(0, 0, 0, 0.5);
+    animation: MovaSe 0.6s ease;
+    transition: all 0.3s ease;
+}
+
+.container__links__des p{
+    color: white;
+    text-align: center;
+    font-size: 22px;
+    font-weight: 100;
+    font-family: "Bebas Neue", sans-serif;
+}
+
+.container__links__des:hover{
+    background: linear-gradient(90deg, #ff1b41, #91031b);
+    transform: scale(1.03);
+}
+
+.alterar h3{
+    color: grey;
+    font-weight: 500;
+    font-size: 20px;
+    font-family: 'Poppins', sans-serif;   
+}
+
+.alterar button{
+    margin-top: 15px;
+    width: 100%;
+    padding: 12px;
+    background: linear-gradient(90deg, #119276, #22e9be);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-family: "Bebas Neue", sans-serif;
+    font-size: 20px;
+    transition: transform 0.2s;
+}
+
+    
+.alterar button:hover{
+    transform: scale(1.03);   
+}
+
+.alterar input{
+    border-radius: 16px;
+    width: 90%;
+    padding: 20px;
+}
+
+.modal-perfil {
+    background-color: #1e1e1e;
+    margin: auto;
+    padding: 30px;
+    border-radius: 10px;
+    border: inset thin white;
+    width: 100%;
+    max-width: 400px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+    animation: MovaSe 0.4s ease;
+}
+
+.modal-perfil h2{
+    text-align: center;
+    color: grey;
+    font-size: 35px;
+    font-weight: 500;
+    font-family: "Bebas Neue", sans-serif;
+}
+
+.modal-perfil p{
+    color: grey;
+    font-size: 20px;
+    font-weight: 400;
+    font-family: 'Poppins', sans-serif;      
+}

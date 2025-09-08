@@ -1,0 +1,155 @@
+<main>
+  <section class="card">
+    <header>
+      <h1> MoneyTrack </h1>
+      <svg xmlns="http://www.w3.org/2000/svg" width="65" height="65" viewBox="0 0 24 24" fill="none" stroke="#ffffff"
+        stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+        class="lucide lucide-circle-user-icon lucide-circle-user" (click)="AbrirPerfil()">
+        <circle cx="12" cy="12" r="10" />
+        <circle cx="12" cy="10" r="3" />
+        <path d="M7 20.662V19a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v1.662" />
+      </svg>
+    </header>
+    <article class="VisaoGeral" [ngClass]="corSaldo">
+      <div class="Alinhamento">
+        <h2> <strong> $ </strong> Saldo atual </h2> <br>
+      </div>
+      R$ {{ saldo.toFixed(2)}}
+    </article>
+    <div class="alinhamentoIV">
+      <article class="container__links" (click)="abrirModal()">
+        <p>+ Nova Receita</p>
+      </article>
+      <article class="container__links__des" (click)="abrirModal()">
+        <p>+ Nova Despesa</p>
+      </article>
+    </div>
+    <article class="container__visao">
+      <div class="alinhamentoII">
+        <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#ff0000"
+          stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-flame-icon lucide-flame">
+          <path
+            d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z" />
+        </svg>
+        <h3> Visão Geral </h3>
+      </div>
+      <div class="filtro-grafico">
+        <label>Filtrar Gráfico:</label>
+        <select [(ngModel)]="categoriaSelecionada" (change)="onFiltroMudou()">
+          <option value="Todas">Todas</option>
+          <option value="Alimentacao">🍔 Alimentação</option>
+          <option value="Transporte">🚗 Transporte</option>
+          <option value="Moradia">🏠 Moradia</option>
+          <option value="Lazer">🎉 Lazer</option>
+          <option value="Compras">🛍️ Compras</option>
+          <option value="Contas">💡 Contas</option>
+          <option value="Saude">🏥 Saúde</option>
+          <option value="Educacao">📚 Educação</option>
+          <option value="Investimento">📈 Investimento</option>
+          <option value="Viagens">✈️ Viagens</option>
+        </select>
+
+        <label>Período:</label>
+        <select [(ngModel)]="periodoSelecionado" (change)="onFiltroMudou()">
+          <option value="todos">Todos</option>
+          <option value="7Dias">Últimos 7 dias</option>
+          <option value="30Dias">Últimos 30 dias</option>
+          <option value="Ano">Ano atual</option>
+        </select>
+      </div>
+      <div class="container__grafico"> <canvas #grafico width="400" height="400"> </canvas> </div>
+    </article>
+    <footer class="container_transacoes_conteudo">
+      <div class="alinhamentoIII">
+        <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#ff0000"
+          stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-flame-icon lucide-flame">
+          <path
+            d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z" />
+        </svg>
+        <h4> Transações Recentes </h4>
+      </div>
+      <div *ngFor="let t of transacoes" class="transacao" [ngClass]="t.tipo">
+        <div>
+          <p class="descricao">
+            <img *ngIf="t.tipo === 'despesa'" [src]="'assets/' + obterIcone(t.categoria)" width="20" height="20"
+              alt="icone">{{ t.descricao }}
+          </p>
+          <p *ngIf="t.tipo === 'despesa'" class="categoria">Categoria: {{ t.categoria }}</p>
+        </div>
+
+        <p [ngClass]="{'valor-receita': t.tipo === 'receita', 'valor-despesa': t.tipo === 'despesa'}">
+          {{ t.tipo === 'despesa' ? '-' : '+' }} R$ {{ t.valor.toFixed(2) }}
+        </p>
+
+        <svg xmlns="http://www.w3.org/2000/svg" (click)="deletarTransacao(t)" width="30" height="30" viewBox="0 0 24 24"
+          fill="none" stroke="#ff0000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+          class="lucide lucide-trash2-icon lucide-trash-2">
+          <path d="M3 6h18" />
+          <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6" />
+          <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2" />
+          <line x1="10" x2="10" y1="11" y2="17" />
+          <line x1="14" x2="14" y1="11" y2="17" />
+        </svg>
+      </div>
+    </footer>
+  </section>
+
+  <!-- Modal Adicionar -->
+  <div *ngIf="isModalOpen" class="modal">
+    <div class="modal-content">
+      <span class="close" (click)="fecharModal()">&times;</span>
+      <h2>Adicionar Transação</h2>
+
+      <label>Tipo:</label>
+      <select [(ngModel)]="tipo">
+        <option value="receita">Receita</option>
+        <option value="despesa">Despesa</option>
+      </select>
+
+      <label>Descrição:</label>
+      <input [(ngModel)]="descricao" placeholder="Ex: Salário, Mercado..." />
+
+      <label>Valor (R$):</label>
+      <input type="number" [(ngModel)]="valor" placeholder="Ex: 1000" />
+
+      <div *ngIf="tipo === 'despesa'">
+        <label>Categoria:</label>
+        <select [(ngModel)]="categoria">
+          <option value="Alimentacao">🍔 Alimentação</option>
+          <option value="Transporte">🚗 Transporte</option>
+          <option value="Moradia">🏠 Moradia</option>
+          <option value="Lazer">🎉 Lazer</option>
+          <option value="Compras">🛍️ Compras</option>
+          <option value="Contas">💡 Contas</option>
+          <option value="Saude">🏥 Saúde</option>
+          <option value="Educacao">📚 Educação</option>
+          <option value="Investimento">📈 Investimento</option>
+          <option value="Viagens">✈️ Viagens</option>
+        </select>
+      </div>
+
+      <button class="adicionar" (click)="adicionarTransacao()">Adicionar</button>
+    </div>
+  </div>
+  <div *ngIf="isModalPerfilOpen" class="modal">
+    <div class="modal-perfil">
+      <span class="close" (click)="fecharPerfil()">&times;</span>
+      <h2>Perfil</h2>
+      <p><strong>Nome:</strong> {{ userNome || 'Usuario' }}</p>
+      <p><strong>E-mail:</strong> {{ userEmail }}</p>
+      <br>
+      <div class="alterar">
+        <h3> Alterar E-mail </h3>
+        <input [(ngModel)]="novoEmail" placeholder="Digite seu novo e-mail" />
+        <button (click)="alterarEmail()"> Salvar Email </button>
+      </div>
+      <br>
+      <div class="alterar">
+        <h3> Alterar Senha </h3>
+        <input [(ngModel)]="novaSenha" placeholder="Digite sua nova senha" />
+        <button (click)="alterarSenha()"> Salvar nova senha </button>
+      </div>
+      <button class="Sair" (click)="logout()">Sair</button>
+    </div>
+  </div>
+</main>,

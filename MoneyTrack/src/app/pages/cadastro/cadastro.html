@@ -1,0 +1,24 @@
+<main>
+  <section class="secao">
+    <div class="form-container">
+      <div class="imagem">
+        <img src="icon.png" width="300px" height="200px" alt="Logo">
+      </div>
+      <h3>Crie sua Conta</h3>
+      <p class="sub">Preencha o formulário para começar a usar o aplicativo</p>
+      
+      <form (ngSubmit)="Cadastrar()">
+        <input type="text" placeholder="Nome" [(ngModel)]="nome" name="nome" required>
+        <input type="email" placeholder="E-mail" [(ngModel)]="email" name="email" required>
+        <input type="password" placeholder="Senha" [(ngModel)]="senha" name="senha" required>
+        <input type="password" placeholder="Confirme sua senha" [(ngModel)]="csenha" name="csenha" required>
+
+        <button class="botao_cadastro" type="submit">Cadastrar</button><br><br>
+        <div class="format">
+          <p class="form_sub">Já tem uma conta?</p>
+          <a class="form_cad" (click)="Login()">Entrar</a>
+        </div>
+      </form>
+    </div>
+  </section>
+</main>

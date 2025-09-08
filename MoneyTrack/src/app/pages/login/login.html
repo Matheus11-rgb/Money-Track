@@ -1,0 +1,20 @@
+<main>
+  <section class="secao">
+    <div class="form-container">
+      <div class="imagem">
+        <img src="icon.png" width="300px" height="200px">
+      </div>
+      <h3> Bem-Vindo de volta ! </h3>
+      <p class="sub"> Acesse sua conta para controlar seus gastos </p>
+            <form (ngSubmit)="Login()">
+        <input type="text" [(ngModel)]="email" name="email" placeholder="E-mail" required>
+        <input type="password" [(ngModel)]="senha" name="senha" placeholder="Senha" required>
+        <button class="botao_cadastro" type="submit">Entrar</button><br><br>
+        <div class="format">
+          <p class="form_sub"> Nao tem uma conta ? </p>
+          <a class="form_cad" (click)="Cadastro()"> Cadastra-se </a>
+        </div>
+      </form>
+    </div>
+  </section>
+</main>
